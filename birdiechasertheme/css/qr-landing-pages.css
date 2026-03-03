@@ -1,0 +1,37 @@
+/**
+ * QR Landing Pages Styles
+ * Styles for /scan/GURDYXXXX and /found/GURDYXXXX pages
+ */
+
+/* ==========================================================
+   PAGE BACKGROUND
+   ========================================================== */
+
+.page-id-610,
+.page-id-613 {
+    background-color: #fbe7c4;
+}
+
+/* Remove white content background */
+.page-id-610 .inside-article,
+.page-id-613 .inside-article,
+.page-id-610 .site-content,
+.page-id-613 .site-content {
+    background-color: transparent;
+}
+
+/* ==========================================================
+   HIDE PAGE TITLES
+   ========================================================== */
+
+/* Scan page (ID 610) */
+.page-id-610 .entry-title,
+.page-id-610 .page-title {
+    display: none !important;
+}
+
+/* Found page (ID 613) */
+.page-id-613 .entry-title,
+.page-id-613 .page-title {
+    display: none !important;
+}

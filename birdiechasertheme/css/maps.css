@@ -1,0 +1,915 @@
+/**
+ * BirdieChaser Where's Gurdy Map Styles
+ * 
+ * Contains all styles for:
+ * - Page ID 527 (Where's Gurdy interactive map)
+ * - Vintage theater marquee aesthetic
+ * - Animated light bulb effects
+ * - Map controls and overlays
+ * - Legend styling
+ * - Store locator
+ * - Flyout panel styling
+ * - Responsive breakpoints
+ * 
+ * Loaded conditionally on page 527 only
+ * 
+ * @package BirdieChaser
+ * @since 2.0.0
+ */
+
+/* ========================================
+   WHERE'S GURDY? - INTERACTIVE MAP PAGE
+   Page ID: 527
+   ======================================== */
+
+/* Hide default page title */
+.page-id-527 .entry-header,
+.page-id-527 h1.entry-title,
+.page-id-527 article > header {
+  display: none !important;
+}
+
+/* Page Background - Transparent (inherits from theme) */
+html.page-id-527,
+body.page-id-527,
+.page-id-527 #page,
+.page-id-527 #content,
+.page-id-527 #primary,
+.page-id-527 .site,
+.page-id-527 .site-main,
+.page-id-527 .content-area,
+.page-id-527 .site-content,
+.page-id-527 .inside-article,
+.page-id-527 article,
+.page-id-527 .elementor,
+.page-id-527 .elementor-section-wrap,
+.page-id-527 .elementor-section,
+.page-id-527 .elementor-container,
+.page-id-527 .elementor-widget-wrap,
+.page-id-527 .e-con,
+.page-id-527 .e-con-inner {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.page-id-527 .entry-content {
+  background: transparent !important;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+}
+
+/* ----------------------------------------
+   MARQUEE CONTAINER
+   ---------------------------------------- */
+.page-id-527 .wpgmza_map_wrapper,
+.page-id-527 .wpgmza-map-container {
+  position: relative;
+}
+
+/* Main Marquee Frame */
+.page-id-527 .entry-content {
+  position: relative;
+}
+
+.gurdy-marquee-wrapper {
+  position: relative;
+  background: #703f13;
+  border-radius: 12px;
+  padding: 50px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  margin-top: 0px;
+  box-sizing: border-box;
+}
+
+/* ----------------------------------------
+   INNER FRAME - Dark stroke around the map area
+   ---------------------------------------- */
+.gurdy-inner-frame {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  border: 35px solid #2a1a10;
+  border-radius: 45px;
+  pointer-events: none;
+  z-index: 6;
+  box-sizing: border-box;
+  box-shadow: 
+    inset 0 0 15px rgba(0, 0, 0, 0.5),
+    0 0 6px rgba(0, 0, 0, 0.4);
+}
+
+/* ----------------------------------------
+   MARQUEE LIGHTS - JavaScript Generated
+   Individual bulbs with radial gradient (white center to yellow)
+   ---------------------------------------- */
+.gurdy-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 7;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+/* Individual light bulb */
+.gurdy-light {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  /* Radial gradient: warm white center to deeper orange edge */
+  background: radial-gradient(
+    circle at center,
+    #fff8e0 0%,
+    #ffc85a 30%,
+    #e88a00 70%,
+    #c96a00 100%
+  );
+  /* Enhanced warm orange glow effect */
+  box-shadow: 
+    0 0 6px rgba(255, 160, 40, 1),
+    0 0 12px rgba(230, 120, 0, 0.8),
+    0 0 20px rgba(200, 100, 0, 0.5),
+    0 0 30px rgba(200, 100, 0, 0.3);
+  animation: bulbGlow 3s ease-in-out infinite;
+}
+
+/* Stagger animation for natural look */
+.gurdy-light:nth-child(2n) { animation-delay: 0.5s; }
+.gurdy-light:nth-child(3n) { animation-delay: 1s; }
+.gurdy-light:nth-child(4n) { animation-delay: 1.5s; }
+.gurdy-light:nth-child(5n) { animation-delay: 2s; }
+
+/* Subtle Glow Animation */
+@keyframes bulbGlow {
+  0%, 100% {
+    box-shadow: 
+      0 0 6px rgba(255, 160, 40, 1),
+      0 0 12px rgba(230, 120, 0, 0.7),
+      0 0 20px rgba(200, 100, 0, 0.4),
+      0 0 30px rgba(200, 100, 0, 0.2);
+  }
+  50% {
+    box-shadow: 
+      0 0 8px rgba(255, 160, 40, 1),
+      0 0 16px rgba(230, 120, 0, 0.9),
+      0 0 28px rgba(200, 100, 0, 0.6),
+      0 0 40px rgba(200, 100, 0, 0.4);
+  }
+}
+
+/* ----------------------------------------
+   WHERE'S GURDY BANNER
+   ---------------------------------------- */
+.gurdy-banner {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  background: linear-gradient(180deg, #fbe8c6 0%, #f2d8a2 100%);
+  padding: 18px 35px;
+  border-radius: 8px 0px 8px 0px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  z-index: 20;
+  white-space: nowrap;
+}
+
+.gurdy-banner h2 {
+  font-family: 'Libre Baskerville', Georgia, serif;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 700;
+  color: #3d2d22;
+  margin: 0;
+  letter-spacing: 0.5px;
+}
+
+/* ----------------------------------------
+   MAP CONTAINER STYLING
+   ---------------------------------------- */
+.gurdy-map-container {
+  position: relative;
+  background: #fff;
+  border-radius: 8px;
+  overflow: visible;
+  box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* 16:9 Aspect Ratio Map */
+.page-id-527 .wpgmza_map {
+  border-radius: 8px;
+  aspect-ratio: 16 / 9 !important;
+  height: auto !important;
+  width: 100% !important;
+  min-height: 400px !important;
+  max-height: 80vh !important;
+}
+
+/* Fallback for older browsers that don't support aspect-ratio */
+@supports not (aspect-ratio: 16 / 9) {
+  .page-id-527 .wpgmza_map {
+    height: 0 !important;
+    padding-bottom: 56.25% !important; /* 9/16 = 0.5625 */
+    min-height: unset !important;
+  }
+}
+
+/* For very large screens (1920px+, 4K displays) */
+@media (min-width: 1920px) {
+  .page-id-527 .wpgmza_map {
+    max-height: 85vh !important;
+  }
+}
+
+/* Large desktop screens */
+@media (min-width: 1400px) and (max-width: 1919px) {
+  .page-id-527 .wpgmza_map {
+    max-height: 80vh !important;
+  }
+}
+
+/* ----------------------------------------
+   MAP CONTROLS
+   ---------------------------------------- */
+
+/* Map/Satellite toggle - hidden */
+.page-id-527 .gm-style-mtc {
+  display: none !important;
+}
+
+/* Left flyout toggle button - center vertically */
+.page-id-527 .wpgmza-inner-stack.left .grouping-handle {
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+}
+
+/* Store locator search bar - reduce internal padding and add top margin */
+.page-id-527 .wpgmza-store-locator {
+  padding: 10px 10px !important;
+  margin-top: 20px !important;
+  margin-right: -230px !important;
+  display: flex !important;
+  gap: 12px !important;
+  align-items: center !important;
+  border-radius: 40px !important;
+}
+
+/* Store locator individual elements spacing */
+.page-id-527 .wpgmza-store-locator > * {
+  margin: 0 !important;
+}
+
+/* Fullscreen/zoom controls - move to top right corner */
+.page-id-527 .gm-style .gm-fullscreen-control,
+.page-id-527 .gm-style .gm-bundled-control {
+  top: -10px !important;
+  right: 30px !important;
+  bottom: auto !important;
+}
+
+.page-id-527 .gm-style .gmnoprint[style*="right"] {
+  top: -10px !important;
+  right: 30px !important;
+  bottom: auto !important;
+}
+
+/* Reduce spacing between map control buttons */
+.page-id-527 .gm-style .gm-bundled-control > div {
+  margin-top: 0 !important;
+}
+
+/* Target zoom controls container specifically (has height 81px) */
+.page-id-527 .gm-style .gm-bundled-control .gmnoprint[data-control-height="81"] {
+  margin-top: -110px !important;
+}
+
+/* Pegman - hide and collapse completely */
+.page-id-527 .gm-style .gm-svpc {
+  display: none !important;
+  height: 0 !important;
+  width: 0 !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* Also hide the Pegman's parent container if it exists */
+.page-id-527 .gm-style .gm-bundled-control > div:has(.gm-svpc) {
+  display: none !important;
+}
+
+/* Tuck directional pan controls into corner */
+.page-id-527 .gm-style .gm-fullscreen-control {
+  margin-top: 0px !important;
+  margin-bottom: 0px !important;
+}
+
+/* ----------------------------------------
+   LEFT FLYOUT PANEL - Dark Background Style
+   ---------------------------------------- */
+
+/* Dark background for the entire left panel area */
+.page-id-527 .wpgmza-inner-stack.left .grouping,
+.page-id-527 .wpgmza-inner-stack.left .grouping-item,
+.page-id-527 .wpgmza-panel-info-window,
+.page-id-527 .wpgmza-modern-marker-listing-marker-view {
+  background: #ffffff !important;
+}
+
+.page-id-527 .wpgmza-inner-stack.left {
+  max-width: 280px !important;
+}
+
+.page-id-527 .wpgmza-inner-stack.left .grouping,
+.page-id-527 .wpgmza-inner-stack.left .grouping-item {
+  max-width: 280px !important;
+}
+
+/* The white card container */
+.page-id-527 .wpgmza-panel-info-window .wpgmza-panel-view,
+.page-id-527 .wpgmza-modern-marker-listing-marker-view > div,
+.page-id-527 .wpgmza-inner-stack.left .wpgmza-marker-listing-item {
+  background: #ffffff !important;
+  border: 3px solid #3a9bd9 !important;
+  border-radius: 12px !important;
+  box-shadow: 
+    0 0 20px rgba(58, 155, 217, 0.4),
+    0 0 40px rgba(58, 155, 217, 0.2) !important;
+  padding: 30px 25px !important;
+  margin: 0 0 15px 0 !important;
+}
+
+/* Back arrow area */
+.page-id-527 .wpgmza-panel-actions,
+.page-id-527 .wpgmza-close-container {
+  margin-top: 20px !important;
+  padding: 15px 20px !important;
+  background: transparent !important;
+}
+
+.page-id-527 .wpgmza-panel-actions a,
+.page-id-527 .wpgmza-close-container a,
+.page-id-527 .wpgmza-back-btn {
+  color: #666 !important;
+  font-size: 24px !important;
+  text-decoration: none !important;
+}
+
+.page-id-527 .wpgmza-panel-actions a:hover,
+.page-id-527 .wpgmza-back-btn:hover {
+  color: #888 !important;
+}
+
+/* Center the marker icon/image */
+.page-id-527 .wpgmza-panel-info-window .wpgmza-marker-icon,
+.page-id-527 .wpgmza-panel-info-window img.wpgmza-marker-icon,
+.page-id-527 .wpgmza-modern-marker-listing-marker-view .wpgmza-marker-icon,
+.page-id-527 .wpgmza-marker-listing-item img {
+  display: block !important;
+  margin: 10px auto 15px auto !important;
+  max-width: 80px !important;
+  height: auto !important;
+}
+
+/* Category/status text - "Not opted in" - centered below icon */
+.page-id-527 .wpgmza-panel-info-window .wpgmza-category,
+.page-id-527 .wpgmza-panel-info-window .wpgmza-desc,
+.page-id-527 .wpgmza-modern-marker-listing-marker-view .wpgmza-desc,
+.page-id-527 .wpgmza-marker-listing-item .wpgmza-desc,
+.page-id-527 .gurdy-panel-top .wpgmza-desc,
+.page-id-527 .gurdy-panel-top .wpgmza-category {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 1rem !important;
+  color: #666 !important;
+  margin: 10px 0 0 0 !important;
+  display: block !important;
+  text-align: center !important;
+}
+
+/* Top section - icon and description centered */
+.page-id-527 .gurdy-panel-top {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  padding: 30px 20px 25px 20px !important;
+}
+
+.page-id-527 .gurdy-panel-top img {
+  display: block !important;
+  max-width: 100px !important;
+  height: auto !important;
+  margin: 0 auto !important;
+}
+
+/* Divider line */
+.page-id-527 .gurdy-panel-divider {
+  border: none !important;
+  border-top: 1px solid #e0e0e0 !important;
+  margin: 0 20px 25px 20px !important;
+}
+
+/* ----------------------------------------
+   FLYOUT PANEL - JS Enhanced Elements
+   ---------------------------------------- */
+
+/* Container for icon and status (created by JS) */
+.gurdy-flyout-content {
+  text-align: center;
+  padding: 20px 15px 10px 15px;
+}
+
+/* Centered marker icon */
+.gurdy-flyout-icon {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 10px;
+}
+
+.gurdy-flyout-icon img {
+  max-width: 70px;
+  height: auto;
+}
+
+/* Status text (e.g., "Not opted in") */
+.gurdy-flyout-status {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.95rem;
+  color: #666;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* Bottom section - title, address, link */
+.page-id-527 .gurdy-panel-bottom {
+  padding: 0 20px 20px 20px !important;
+}
+
+/* Main title - location name */
+.page-id-527 .wpgmza-panel-info-window .wpgmza-title,
+.page-id-527 .wpgmza-panel-info-window h2,
+.page-id-527 .wpgmza-panel-info-window h3,
+.page-id-527 .wpgmza-modern-marker-listing-marker-view .wpgmza-title,
+.page-id-527 .wpgmza-marker-listing-item .wpgmza-title {
+  font-family: 'Libre Baskerville', Georgia, serif !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  color: #2d2d2d !important;
+  text-align: left !important;
+  margin-left: 15px !important;
+  margin-bottom: 20px !important;
+  padding: 0 !important;
+  border: none !important;
+}
+
+/* Address styling */
+.page-id-527 .wpgmza-panel-info-window .wpgmza-address,
+.page-id-527 .wpgmza-modern-marker-listing-marker-view .wpgmza-address,
+.page-id-527 .wpgmza-marker-listing-item .wpgmza-address {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 1rem !important;
+  color: #444 !important;
+  line-height: 1.5 !important;
+  margin-bottom: 15px !important;
+}
+
+/* Website link styling with icon */
+.page-id-527 .wpgmza-panel-info-window .wpgmza-link,
+.page-id-527 .wpgmza-panel-info-window a[href*="http"],
+.page-id-527 .wpgmza-panel-info-window .wpgmza-infowindow-link a,
+.page-id-527 .wpgmza-modern-marker-listing-marker-view a,
+.page-id-527 .wpgmza-marker-listing-item a {
+  font-family: 'Outfit', sans-serif !important;
+  font-size: 1rem !important;
+  color: #3a9bd9 !important;
+  text-decoration: underline !important;
+  display: inline-block !important;
+  padding-left: 28px !important;
+  position: relative !important;
+}
+
+.page-id-527 .wpgmza-panel-info-window .wpgmza-link::before,
+.page-id-527 .wpgmza-panel-info-window a[href*="http"]::before,
+.page-id-527 .wpgmza-panel-info-window .wpgmza-infowindow-link a::before,
+.page-id-527 .wpgmza-modern-marker-listing-marker-view a::before,
+.page-id-527 .wpgmza-marker-listing-item a::before {
+  content: '' !important;
+  position: absolute !important;
+  left: 0 !important;
+  top: 3px !important;
+  width: 18px !important;
+  height: 18px !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23999'%3E%3Cpath d='M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z'/%3E%3C/svg%3E") !important;
+  background-size: contain !important;
+  background-repeat: no-repeat !important;
+}
+
+.page-id-527 .wpgmza-panel-info-window a:hover,
+.page-id-527 .wpgmza-marker-listing-item a:hover {
+  text-decoration: underline !important;
+}
+
+/* Hide any duplicate/unwanted elements */
+.page-id-527 .wpgmza-panel-info-window .wpgmza-gallery,
+.page-id-527 .wpgmza-panel-info-window .wpgmza-directions {
+  display: none !important;
+}
+
+/* Scrollbar styling */
+.page-id-527 .wpgmza-inner-stack.left .grouping::-webkit-scrollbar {
+  width: 8px;
+}
+
+.page-id-527 .wpgmza-inner-stack.left .grouping::-webkit-scrollbar-track {
+  background: #ffffff;
+}
+
+.page-id-527 .wpgmza-inner-stack.left .grouping::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 4px;
+}
+
+.page-id-527 .wpgmza-inner-stack.left .grouping::-webkit-scrollbar-thumb:hover {
+  background: #aaa;
+}
+
+/* Add top padding to clear the Where's Gurdy banner */
+.page-id-527 .wpgmza_marker_list_class,
+.page-id-527 #wpgmza_marker_list_2,
+.page-id-527 .wpgmza-marker-listing {
+  padding-top: 80px !important;
+  background: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: center !important;
+}
+
+/* Back button / panel info window - just clear the banner */
+.page-id-527 .wpgmza-panel-info-window,
+.page-id-527 .wpgmza-panel-view {
+  padding-top: 0 !important;
+}
+
+/* Style the marker listing items - reduced padding */
+.page-id-527 .wpgmza-marker-listing-item,
+.page-id-527 .wpgmza_table tr {
+  padding: 4px 12px !important;
+  border-bottom: none !important;
+}
+
+/* ----------------------------------------
+   LEGEND BOX
+   ---------------------------------------- */
+.gurdy-legend {
+  position: absolute;
+  bottom: 0px;
+  right: 0px;
+  border-radius: 10px 0px 10px 0px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  min-width: 140px;
+}
+
+.gurdy-legend-title {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #f5e6c8;
+  background: #412818;
+  margin: 0;
+  padding: 10px 18px;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-align: center;
+}
+
+.gurdy-legend-items {
+  background: linear-gradient(180deg, #fbe8c6 0%, #f2d8a2 100%);
+  padding: 12px 15px;
+}
+
+.gurdy-legend-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.gurdy-legend-item:last-child {
+  margin-bottom: 0;
+}
+
+.gurdy-legend-icon {
+  width: 35px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.gurdy-legend-label {
+  font-family: 'Outfit', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #412818;
+  line-height: 1.3;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* ----------------------------------------
+   STORE LOCATOR STYLING
+   ---------------------------------------- */
+.page-id-527 .wpgmza-store-locator {
+  background: #fff;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.page-id-527 .wpgmza-store-locator input[type="text"] {
+  font-family: 'Outfit', sans-serif;
+  font-size: 1rem;
+  padding: 12px 16px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  width: 100%;
+  transition: border-color 0.2s ease;
+}
+
+.page-id-527 .wpgmza-store-locator input[type="text"]:focus {
+  outline: none;
+  border-color: var(--color-brown-dark);
+}
+
+.page-id-527 .wpgmza-store-locator button,
+.page-id-527 .wpgmza-store-locator input[type="submit"] {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 600;
+  font-size: 1rem;
+  background: var(--color-brown-dark);
+  color: var(--color-cream-light);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 24px;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+
+.page-id-527 .wpgmza-store-locator button:hover,
+.page-id-527 .wpgmza-store-locator input[type="submit"]:hover {
+  opacity: 0.9;
+}
+
+/* ----------------------------------------
+   MARKER LISTING STYLING
+   ---------------------------------------- */
+.page-id-527 .wpgmza-marker-listing {
+  background: #ffffff;
+  border-radius: 8px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.page-id-527 .wpgmza-marker-listing-item {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  transition: background 0.2s ease;
+}
+
+.page-id-527 .wpgmza-marker-listing-item:hover {
+  background: #f9f6f2;
+}
+
+/* ----------------------------------------
+   RESPONSIVE DESIGN
+   ---------------------------------------- */
+@media (max-width: 1024px) {
+  .gurdy-marquee-wrapper {
+    padding: 45px 35px;
+  }
+  
+  .gurdy-inner-frame {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border-width: 30px;
+    border-radius: 38px;
+  }
+  
+  .gurdy-light {
+    width: 14px;
+    height: 14px;
+  }
+  
+  .gurdy-legend {
+    bottom: 30px;
+    right: 15px;
+  }
+  
+  .gurdy-legend-icon {
+    width: 32px;
+    height: 40px;
+  }
+  
+  .gurdy-legend-label {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .page-id-527 .entry-content {
+    padding: 15px 10px;
+  }
+  
+  .gurdy-marquee-wrapper {
+    padding: 35px;
+    border-radius: 8px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  
+  .gurdy-inner-frame {
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    border-width: 24px;
+    border-radius: 30px;
+  }
+  
+  .gurdy-lights {
+    border-radius: 8px;
+  }
+  
+  .gurdy-light {
+    width: 12px;
+    height: 12px;
+  }
+  
+  /* Banner spans full width of marquee on mobile */
+  .gurdy-banner {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    padding: 12px 20px;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+    white-space: normal;
+    box-sizing: border-box;
+  }
+  
+  .gurdy-banner h2 {
+    font-size: 1.2rem;
+  }
+  
+  /* Legend outside the marquee on mobile - full width, flush with map */
+  .gurdy-legend {
+    position: relative;
+    bottom: auto;
+    right: auto;
+    margin-top: -7px;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0 0 8px 8px;
+  }
+  
+  .gurdy-legend-title {
+    text-align: center;
+  }
+  
+  .gurdy-legend-items {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+  }
+  
+  .gurdy-legend-item {
+    margin-bottom: 0;
+    flex-direction: column;
+    text-align: center;
+    gap: 5px;
+  }
+  
+  .gurdy-legend-label {
+    text-align: center;
+  }
+  
+  .page-id-527 .wpgmza_map {
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    min-height: 350px !important;
+    max-height: 70vh !important;
+  }
+  
+  /* Center the search bar on mobile */
+  .page-id-527 .wpgmza-store-locator {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    justify-content: center !important;
+    max-width: calc(100% - 20px) !important;
+    width: auto !important;
+  }
+  
+  /* Hide zoom controls on mobile - touch controls work */
+  .page-id-527 .gm-style .gm-bundled-control,
+  .page-id-527 .gm-style .gmnoprint[style*="right"],
+  .page-id-527 .gm-style .gm-fullscreen-control {
+    display: none !important;
+  }
+  
+  /* Flyout panel mobile adjustments */
+  .page-id-527 .wpgmza-panel-info-window .wpgmza-panel-view,
+  .page-id-527 .wpgmza-modern-marker-listing-marker-view > div,
+  .page-id-527 .wpgmza-inner-stack.left .wpgmza-marker-listing-item {
+    padding: 25px 20px !important;
+    border-width: 2px !important;
+  }
+  
+  .page-id-527 .wpgmza-panel-info-window .wpgmza-title,
+  .page-id-527 .wpgmza-panel-info-window h2,
+  .page-id-527 .wpgmza-panel-info-window h3,
+  .page-id-527 .wpgmza-marker-listing-item .wpgmza-title {
+    font-size: 1.2rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-id-527 .entry-content {
+    padding: 10px 8px;
+  }
+  
+  .gurdy-marquee-wrapper {
+    padding: 28px;
+  }
+  
+  .gurdy-inner-frame {
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    bottom: 5px;
+    border-width: 18px;
+    border-radius: 22px;
+  }
+  
+  .gurdy-light {
+    width: 10px;
+    height: 10px;
+  }
+  
+  /* Banner full width on small mobile */
+  .gurdy-banner {
+    top: 0;
+    left: 0;
+    right: 0;
+    width: auto;
+    padding: 10px 15px;
+    border-radius: 8px 8px 0 0;
+    text-align: center;
+    white-space: normal;
+    box-sizing: border-box;
+  }
+  
+  .gurdy-banner h2 {
+    font-size: 1rem;
+  }
+  
+  .gurdy-legend {
+    margin-top: -7px;
+    margin-left: 0;
+    margin-right: 0;
+    border-radius: 0 0 8px 8px;
+  }
+  
+  .gurdy-legend-icon {
+    width: 28px;
+    height: 35px;
+  }
+  
+  .gurdy-legend-label {
+    font-size: 0.65rem;
+  }
+  
+  .page-id-527 .wpgmza_map {
+    aspect-ratio: 16 / 9 !important;
+    height: auto !important;
+    min-height: 280px !important;
+    max-height: 60vh !important;
+  }
+  
+  /* Center the search bar on small mobile */
+  .page-id-527 .wpgmza-store-locator {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: calc(100% - 16px) !important;
+  }
+}

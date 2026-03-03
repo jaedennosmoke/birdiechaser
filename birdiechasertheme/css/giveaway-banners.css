@@ -1,0 +1,530 @@
+/* =============================================
+   Gurdy's Golden Giveaway Banners
+   Pages: 738 (Banner 1) & 739 (Banner 2)
+   v1.0.1 - Adjusted overlap, sizing, text consistency
+   ============================================= */
+
+/* ----- Reset & Base ----- */
+.page-id-738 body,
+.page-id-739 body {
+    background: transparent !important;
+    margin: 0;
+    padding: 0;
+}
+
+.page-id-738 .site-content,
+.page-id-739 .site-content {
+    padding: 0 !important;
+}
+
+.page-id-738 .site,
+.page-id-739 .site,
+.page-id-738 .site-content,
+.page-id-739 .site-content,
+.page-id-738 .content-area,
+.page-id-739 .content-area,
+.page-id-738 .inside-article,
+.page-id-739 .inside-article,
+.page-id-738 article,
+.page-id-739 article,
+.page-id-738 .entry-content,
+.page-id-739 .entry-content,
+.page-id-738 .site-main,
+.page-id-739 .site-main,
+.page-id-738 .container,
+.page-id-739 .container,
+.page-id-738 .grid-container,
+.page-id-739 .grid-container,
+.page-id-738 #page,
+.page-id-739 #page,
+.page-id-738,
+.page-id-739 {
+    background: transparent !important;
+    background-color: transparent !important;
+}
+
+/* Hide page titles */
+.page-id-738 .entry-title,
+.page-id-739 .entry-title,
+.page-id-738 .entry-header,
+.page-id-739 .entry-header,
+.page-id-738 .page-header,
+.page-id-739 .page-header {
+    display: none !important;
+}
+
+.giveaway-banner {
+    font-family: 'Outfit', sans-serif;
+    color: #412818;
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.giveaway-banner h2 {
+    font-family: 'Outfit', sans-serif;
+    color: #412818;
+    margin: 8px 0;
+}
+
+.giveaway-banner p,
+.giveaway-banner li {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    color: #412818;
+    line-height: 1.5;
+}
+
+.giveaway-banner a {
+    color: #412818;
+}
+
+/* =============================================
+   BANNER 1 - Page 738
+   ============================================= */
+
+.banner-1 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.banner-1__top {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+}
+
+.banner-1__top img {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+.banner-1__body {
+    position: relative;
+    width: 70%;
+    margin-top: -16%;
+    z-index: 1;
+}
+
+.banner-1__body-bg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.banner-1__content {
+    position: absolute;
+    top: calc(12% - 30px);
+    left: 10%;
+    right: 10%;
+    bottom: 8%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 15px;
+}
+
+.banner-1__headline {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    line-height: 1.3;
+}
+
+.banner-1__content p {
+    font-size: 22px;
+    margin: 4px 0;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.banner-1__tagline {
+    font-weight: 600;
+    margin-top: 12px !important;
+    font-size: 22px !important;
+}
+
+.banner-1__rules-link {
+    display: inline-block;
+    margin-top: 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 600;
+    color: #412818;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease;
+}
+
+.banner-1__rules-link:hover {
+    opacity: 0.7;
+}
+
+/* =============================================
+   BANNER 2 - Page 739
+   ============================================= */
+
+/* Desktop/Mobile toggle */
+.banner-2__desktop {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+
+.banner-2__mobile {
+    display: none;
+}
+
+/* Desktop top ribbon */
+.banner-2__desktop .banner-2__top {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    text-align: center;
+}
+
+.banner-2__desktop .banner-2__top img {
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Desktop body (content area) */
+.banner-2__desktop .banner-2__body {
+    position: relative;
+    width: 68%;
+    margin-top: -12%;
+    z-index: 1;
+}
+
+.banner-2__desktop .banner-2__body-bg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Scrollable text area */
+.banner-2__desktop .banner-2__scroll-area {
+    position: absolute;
+    top: 4%;
+    left: 6%;
+    right: 6%;
+    bottom: 16%;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 190, 138, 0.45) rgba(90, 58, 26, 0.45);
+}
+
+.banner-2__desktop .banner-2__scroll-area::-webkit-scrollbar {
+    width: 6px;
+}
+
+.banner-2__desktop .banner-2__scroll-area::-webkit-scrollbar-track {
+    background: rgba(90, 58, 26, 0.45);
+    border-radius: 10px;
+}
+
+.banner-2__desktop .banner-2__scroll-area::-webkit-scrollbar-thumb {
+    background: rgba(184, 146, 58, 0.45);
+    border-radius: 10px;
+}
+
+.banner-2__desktop .banner-2__scroll-area::-webkit-scrollbar-thumb:hover {
+    background: rgba(212, 190, 138, 0.6);
+}
+
+/* Sticky link area at bottom of content area */
+.banner-2__desktop .banner-2__sticky-link {
+    position: absolute;
+    bottom: 2%;
+    left: 6%;
+    right: 6%;
+    height: 10%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 3;
+}
+
+.banner-2__sticky-link a {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: #412818;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    transition: opacity 0.2s ease;
+}
+
+.banner-2__sticky-link a:hover {
+    opacity: 0.7;
+}
+
+/* Gurdy character - positioned right of body */
+.banner-2__gurdy {
+    position: absolute;
+    right: -2%;
+    bottom: 0;
+    width: 25%;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.banner-2__gurdy img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* ----- Banner 2 Copy Styles ----- */
+.banner-2__copy {
+    padding: 10px 15px;
+    text-align: center;
+}
+
+.banner-2__copy p {
+    font-size: 20px;
+    margin: 8px 0;
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.banner-2__intro {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px !important;
+    font-weight: 700;
+    margin-bottom: 6px !important;
+}
+
+.banner-2__quote {
+    font-style: italic;
+    font-size: 20px !important;
+    margin: 12px 0 !important;
+    font-weight: 500;
+}
+
+.banner-2__highlight {
+    font-weight: 700;
+    font-size: 20px !important;
+}
+
+.banner-2__headline {
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px !important;
+    font-weight: 700;
+    margin: 8px 0 6px !important;
+}
+
+.banner-2__subhead {
+    font-weight: 700;
+    margin-top: 12px !important;
+    margin-bottom: 4px !important;
+    font-size: 20px;
+}
+
+.banner-2__copy ul {
+    list-style: disc;
+    padding-left: 30px;
+    text-align: left;
+    display: inline-block;
+    margin: 6px 0;
+}
+
+.banner-2__copy li {
+    font-size: 20px;
+    margin: 3px 0;
+    line-height: 1.5;
+}
+
+.banner-2__cta {
+    font-weight: 700;
+    font-size: 20px !important;
+    margin-top: 14px !important;
+}
+
+/* =============================================
+   MOBILE BREAKPOINT - Banner 2
+   ============================================= */
+@media (max-width: 768px) {
+    .banner-2__desktop {
+        display: none;
+    }
+
+    .banner-2__mobile {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        position: relative;
+        overflow-x: hidden;
+    }
+
+    .banner-2__mobile .banner-2__top {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        text-align: center;
+    }
+
+    .banner-2__mobile .banner-2__top img {
+        width: 90%;
+        height: auto;
+        display: block;
+        margin: 0 auto;
+    }
+
+    .banner-2__mobile .banner-2__body {
+        position: relative;
+        width: 62%;
+        margin-top: -14%;
+        z-index: 1;
+    }
+
+    .banner-2__mobile .banner-2__body-bg {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .banner-2__mobile .banner-2__scroll-area {
+        position: absolute;
+        top: 3%;
+        left: 5%;
+        right: 5%;
+        bottom: 12%;
+        overflow-y: auto;
+        overflow-x: hidden;
+        scrollbar-width: thin;
+        scrollbar-color: rgba(212, 190, 138, 0.45) rgba(90, 58, 26, 0.45);
+    }
+
+    .banner-2__mobile .banner-2__scroll-area::-webkit-scrollbar {
+        width: 5px;
+    }
+
+    .banner-2__mobile .banner-2__scroll-area::-webkit-scrollbar-track {
+        background: rgba(90, 58, 26, 0.45);
+        border-radius: 10px;
+    }
+
+    .banner-2__mobile .banner-2__scroll-area::-webkit-scrollbar-thumb {
+        background: rgba(184, 146, 58, 0.45);
+        border-radius: 10px;
+    }
+
+    .banner-2__mobile .banner-2__scroll-area::-webkit-scrollbar-thumb:hover {
+        background: rgba(212, 190, 138, 0.6);
+    }
+
+    .banner-2__mobile .banner-2__sticky-link {
+        position: absolute;
+        bottom: 1%;
+        left: 5%;
+        right: 5%;
+        height: 8%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 3;
+    }
+
+    .banner-2__mobile .banner-2__copy {
+        padding: 8px 10px;
+    }
+
+    .banner-2__mobile .banner-2__copy p {
+        font-size: 16px;
+        margin: 6px 0;
+    }
+
+    .banner-2__mobile .banner-2__intro {
+        font-size: 16px !important;
+    }
+
+    .banner-2__mobile .banner-2__headline {
+        font-size: 16px !important;
+    }
+
+    .banner-2__mobile .banner-2__cta {
+        font-size: 16px !important;
+    }
+
+    .banner-2__mobile .banner-2__quote {
+        font-size: 16px !important;
+    }
+
+    .banner-2__mobile .banner-2__highlight {
+        font-size: 16px !important;
+    }
+
+    .banner-2__mobile .banner-2__copy li {
+        font-size: 16px;
+    }
+
+    .banner-2__mobile .banner-2__sticky-link a {
+        font-size: 16px;
+    }
+
+    /* Gurdy on mobile - bottom right peeking in */
+    .banner-2__gurdy--mobile {
+        position: absolute;
+        right: -3%;
+        bottom: 5%;
+        width: 30%;
+        z-index: 4;
+        pointer-events: none;
+    }
+
+    .banner-2__gurdy--mobile img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+}
+
+/* =============================================
+   BANNER 1 MOBILE ADJUSTMENTS
+   ============================================= */
+@media (max-width: 768px) {
+    .banner-1__body {
+        width: 80%;
+        margin-top: -15%;
+    }
+
+    .banner-1__content {
+        top: 2%;
+        left: 3%;
+        right: 3%;
+        bottom: 4%;
+        padding: 5px;
+    }
+
+    .banner-1__headline {
+        font-size: 16px;
+    }
+
+    .banner-1__content p {
+        font-size: 16px;
+        margin: 3px 0;
+    }
+
+    .banner-1__tagline {
+        font-size: 16px !important;
+    }
+
+    .banner-1__rules-link {
+        margin-top: 10px;
+        font-size: 16px;
+    }
+}
